@@ -87,7 +87,12 @@ jobs:
       group: publish
       queue: max
     permissions:
-      contents: write # to save the new week and the front page
+      contents: write # to save the new week
+      pages: write # to put the website online
+      id-token: write # GitHub checks with this that the website comes from here
+    environment:
+      name: github-pages
+      url: ${{ steps.website.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -100,19 +105,22 @@ jobs:
           name: new-week
           path: weeks
 
-      - name: Build the website and the front page
+      - name: Build the website
         run: python3 website/build.py
 
-      - name: Save the new week and the front page
+      - name: Save the new week
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weeks README.md
-          git diff --cached --quiet || git commit -m "Update the digest"
+          git add weeks
+          git diff --cached --quiet || git commit -m "Add the new week"
           git push
 
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
       - name: Put the website online
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: bash website/publish.sh
+        id: website
+        uses: actions/deploy-pages@v5
