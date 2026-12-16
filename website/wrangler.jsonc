@@ -1,8 +1,0 @@
-// Settings for the website on Cloudflare
-{
-  "name": "research-digest",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "../public" },
-  "workers_dev": true,
-  "preview_urls": false
-}
