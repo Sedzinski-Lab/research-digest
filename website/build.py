@@ -1,12 +1,11 @@
-"""Turn the pages in weeks/ into the website and the front page of this repository.
+"""Turn the pages in weeks/ into the website.
 
-python3 website/build.py                              builds public/index.html and README.md
+python3 website/build.py                              builds public/index.html
 python3 website/build.py check weeks/2026-12-23.md    checks a new page: form, length, repeats and links
 """
 import datetime, html, os, pathlib, re, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAME = "Sedzinski Lab Research Digest"
 WPM = 200  # a calm reading speed for people who read English as a second language
 MAX_WORDS = 1090  # "About 5 minutes"
 MAX_STORY, MAX_HEADLINE = 85, 14
@@ -135,21 +134,7 @@ def build():
     (ROOT / "public").mkdir(exist_ok=True)
     (ROOT / "public/index.html").write_text(page, encoding="utf-8", newline="\n")
 
-    newest, file = weeks[0], f'weeks/{weeks[0]["date"]}.md'
-    shown = re.sub(r"(?m)^#", "##", (ROOT / file).read_text(encoding="utf-8-sig").strip())
-    earlier = " · ".join(f'[{day(w["date"])}](weeks/{w["date"]}.md)' for w in weeks[1:])
-    (ROOT / "README.md").write_text(f"""<!-- This page is made automatically. To correct a story, edit its page in the folder "weeks". -->
-
-# {NAME}
-
-{shown}
-
----
-
-{f"**Earlier weeks:** {earlier}" if earlier else ""}
-
-Written with AI and not yet checked by the lab. Found a mistake? [Correct it]({file}) or [tell us](../../issues/new). [How this works](HOW-IT-WORKS.md)
-""", encoding="utf-8", newline="\n")
+    newest = weeks[0]
     print(f'Built {len(weeks)} weeks. Newest: {day(newest["date"])}, {len(stories(newest))} stories, {words(newest)} words.')
 
 
