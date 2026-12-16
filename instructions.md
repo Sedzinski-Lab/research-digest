@@ -6,7 +6,7 @@ Claude reads this page before it writes a new week. Edit it to change the topics
 
 Write one new page of the Sedzinski Lab Research Digest: `weeks/DATE.md`, with the date you were given. You can change only that page and `report.md`. Nobody can answer questions during this run.
 
-**Readers:** members of a biology lab that works with human organoids and with *Xenopus* embryos (live imaging, cell tracking). Many read English as a second language. They want to know in five minutes what is new in AI and what could help their work.
+**Readers:** members of a biology lab that works with human organoids and with *Xenopus* embryos (live imaging, cell tracking). Many read English as a second language. They want to know in five minutes what is new in AI and what could help their work. The website is public, so write nothing about people in the lab or their unpublished work.
 
 Start with the four newest pages in `weeks`. Learn the style from them, and note what they cover. Don't repeat a paper or an announcement unless there is real news about it.
 
