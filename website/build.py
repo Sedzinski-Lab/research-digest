@@ -173,15 +173,20 @@ def problems(path):
 
 def unreachable(week):
     """Open each link once. Some sites refuse scripts (401, 403, 429); Claude then opens the page itself."""
-    bad = []
+    bad, silent = [], []
     for url in dict.fromkeys(u for x in week["sections"] + stories(week) for _, u, _ in x["links"]):
         code = subprocess.run(["curl", "-sL", "-m", "40", "-A", "Mozilla/5.0 (compatible; literature-reader)", "-o", os.devnull, "-w", "%{http_code}", url], capture_output=True, text=True).stdout
         if code in ("401", "403", "405", "429", "503"):
             print(f"open this one yourself: {url} answered {code}")
+        elif code in ("", "000"):
+            silent.append(url)
         elif code != "200":
-            bad.append(f"{url} answered {code or 'nothing'}: correct the link or drop it")
+            bad.append(f"{url} answered {code}: correct the link or drop it")
         time.sleep(2)
-    return bad
+    if silent and not bad and len(silent) == len({u for x in week["sections"] + stories(week) for _, u, _ in x["links"]}):
+        print("The links can't be opened from this shell. Open each one yourself.")
+        return []
+    return bad + [f"{url} answered nothing: correct the link or drop it" for url in silent]
 
 
 def check(path):
